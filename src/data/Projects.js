@@ -1,14 +1,16 @@
 // Todo el contenido se edita acá.
 // Para sumar fotos: copiá los archivos a public/proyectos/<carpeta>/
 // y escribí sus nombres en "imagenes", ej: ['inicio.png', 'carrito.png']
+// WhatsApp: usa https://wa.me/<código de país y número>, sin + ni espacios.
 
 export const perfil = {
-  nombre: 'Tu Nombre',
-  rol: 'Desarrollador/a de software',
-  intro: 'Acá están los proyectos en los que trabajé, propios y dentro de una empresa.',
-  email: 'tu@email.com',
-  github: 'https://github.com/tu-usuario',
-  linkedin: 'https://linkedin.com/in/tu-usuario'
+  nombre: 'Francisco Arrua',
+  rol: 'Desarrollo web y sistemas a medida',
+  sobreMi: 'Desarrollo aplicaciones a medida de forma independiente y estoy abierto a incorporarme a equipos en roles afines a mis habilidades. Combino ejecución técnica con experiencia real tratando con clientes: relevamiento, negociación, atención y coordinación de reuniones. Busco aportar soluciones concretas y asumir responsabilidades operativas, no limitarme a un único título.',
+  email: 'franci.arrua21@email.com',
+  github: 'https://github.com/Francisco-Arrua',
+  linkedin: 'https://www.linkedin.com/in/francisco-arrua-812162324/',
+  whatsapp: 'https://wa.me/549112345678'
 }
 
 export const grupos = [

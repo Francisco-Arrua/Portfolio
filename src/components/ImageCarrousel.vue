@@ -1,5 +1,5 @@
 <script setup>
-import { ref, computed } from 'vue'
+import { computed, ref } from 'vue'
 
 const props = defineProps({
   carpeta: { type: String, required: true },
@@ -10,51 +10,207 @@ const props = defineProps({
 const actual = ref(0)
 const total = computed(() => props.imagenes.length)
 const src = (archivo) => `${import.meta.env.BASE_URL}proyectos/${props.carpeta}/${archivo}`
-const ir = (i) => (actual.value = (i + total.value) % total.value)
+const ir = (indice) => {
+  if (!total.value) return
+  actual.value = (indice + total.value) % total.value
+}
 
 let inicioX = null
-const tocar = (e) => (inicioX = e.changedTouches[0].clientX)
-const soltar = (e) => {
-  const dx = e.changedTouches[0].clientX - inicioX
-  if (total.value > 1 && Math.abs(dx) > 40) ir(actual.value + (dx < 0 ? 1 : -1))
+const tocar = (evento) => {
+  inicioX = evento.changedTouches[0].clientX
+}
+const soltar = (evento) => {
+  if (inicioX === null || total.value < 2) return
+  const desplazamiento = evento.changedTouches[0].clientX - inicioX
+  inicioX = null
+  if (Math.abs(desplazamiento) > 40) {
+    ir(actual.value + (desplazamiento < 0 ? 1 : -1))
+  }
 }
 </script>
 
 <template>
   <div
-    class="carrusel"
-    tabindex="0"
+    class="carousel"
+    role="region"
+    aria-roledescription="carrusel"
     :aria-label="`Imágenes de ${titulo}`"
-    @keydown.left.prevent="total && ir(actual - 1)"
-    @keydown.right.prevent="total && ir(actual + 1)"
+    tabindex="0"
+    @keydown.left.prevent="total > 1 && ir(actual - 1)"
+    @keydown.right.prevent="total > 1 && ir(actual + 1)"
     @touchstart.passive="tocar"
     @touchend="soltar"
   >
-    <div v-if="total" class="pista" :style="{ transform: `translateX(-${actual * 100}%)` }">
+    <div v-if="total" class="carousel-track" :style="{ transform: `translateX(-${actual * 100}%)` }">
       <img
-        v-for="(img, i) in imagenes"
-        :key="img"
-        :src="src(img)"
-        :alt="`${titulo}, captura ${i + 1}`"
+        v-for="(imagen, indice) in imagenes"
+        :key="imagen"
+        :src="src(imagen)"
+        :alt="`${titulo}, captura ${indice + 1}`"
         loading="lazy"
       />
     </div>
-    <p v-else class="vacio">Capturas próximamente</p>
+
+    <template v-if="total > 1">
+      <button
+        class="carousel-arrow carousel-arrow-previous"
+        type="button"
+        :aria-label="`Imagen anterior de ${titulo}`"
+        @click="ir(actual - 1)"
+      >
+        <span aria-hidden="true">←</span>
+      </button>
+      <button
+        class="carousel-arrow carousel-arrow-next"
+        type="button"
+        :aria-label="`Imagen siguiente de ${titulo}`"
+        @click="ir(actual + 1)"
+      >
+        <span aria-hidden="true">→</span>
+      </button>
+    </template>
+
+    <div v-if="!total" class="empty-state">
+      <span class="empty-icon" aria-hidden="true">+</span>
+      <span>Agrega capturas en la lista de imágenes del proyecto.</span>
+    </div>
   </div>
 
-  <div v-if="total > 1" class="controles">
-    <button type="button" @click="ir(actual - 1)">Anterior</button>
-    <span aria-live="polite">{{ actual + 1 }} de {{ total }}</span>
-    <button type="button" @click="ir(actual + 1)">Siguiente</button>
+  <div v-if="total > 1" class="carousel-footer">
+    <span class="carousel-count" aria-live="polite">{{ String(actual + 1).padStart(2, '0') }} / {{ String(total).padStart(2, '0') }}</span>
+    <div class="carousel-dots" :aria-label="`Seleccionar imagen de ${titulo}`">
+      <button
+        v-for="(imagen, indice) in imagenes"
+        :key="imagen"
+        type="button"
+        :aria-label="`Ver imagen ${indice + 1}`"
+        :aria-current="actual === indice ? 'true' : undefined"
+        :class="{ active: actual === indice }"
+        @click="ir(indice)"
+      ></button>
+    </div>
   </div>
 </template>
 
 <style scoped>
-.carrusel { overflow: hidden; aspect-ratio: 16 / 10; background: var(--panel); border-radius: 6px; }
-.pista { display: flex; height: 100%; transition: transform .4s ease; }
-.pista img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: contain; }
-.vacio { height: 100%; display: grid; place-items: center; margin: 0; color: var(--suave); }
-.controles { display: flex; justify-content: space-between; align-items: center; margin-top: .75rem; color: var(--suave); }
-button { font: inherit; color: var(--tinta); background: none; border: 1px solid var(--linea); border-radius: 99px; padding: .4rem 1rem; cursor: pointer; }
-button:hover { border-color: var(--acento); color: var(--acento); }
+.carousel {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 3px;
+  background: #202420;
+  touch-action: pan-y;
+}
+
+.carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform .35s ease;
+}
+
+.carousel-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  transform: translateY(-50%);
+  border: 1px solid rgb(237 240 233 / 14%);
+  border-radius: 50%;
+  background: rgb(24 27 24 / 94%);
+  color: #edf0e9;
+  font: inherit;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+
+.carousel-arrow:hover {
+  transform: translateY(-50%) scale(1.06);
+  background: #d4fa59;
+}
+
+.carousel-arrow-previous {
+  left: 12px;
+}
+
+.carousel-arrow-next {
+  right: 12px;
+}
+
+.carousel-arrow span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.empty-state {
+  display: grid;
+  height: 100%;
+  align-content: center;
+  justify-items: center;
+  gap: .75rem;
+  padding: 1rem;
+  color: #a4aba1;
+  font-size: .75rem;
+  text-align: center;
+}
+
+.empty-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 1px solid #596052;
+  border-radius: 50%;
+  color: #d4fa59;
+  font-size: 1.2rem;
+}
+
+.carousel-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 11px;
+}
+
+.carousel-count {
+  color: #9ba298;
+  font-family: var(--mono);
+  font-size: .65rem;
+  letter-spacing: .06em;
+}
+
+.carousel-dots {
+  display: flex;
+  gap: 6px;
+}
+
+.carousel-dots button {
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #596052;
+  cursor: pointer;
+}
+
+.carousel-dots button.active {
+  background: #d4fa59;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track,
+  .carousel-arrow {
+    transition: none;
+  }
+}
 </style>
