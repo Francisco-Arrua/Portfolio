@@ -9,7 +9,11 @@ defineProps({ proyecto: { type: Object, required: true } })
       <h3>{{ proyecto.titulo }}</h3>
       <p>{{ proyecto.descripcion }}</p>
     </div>
-    <ImageCarousel :carpeta="proyecto.carpeta" :imagenes="proyecto.imagenes" :titulo="proyecto.titulo" />
+    <ImageCarousel
+      :carpeta-imagenes="proyecto.carpetaImagenes"
+      :imagenes="proyecto.imagenes"
+      :titulo="proyecto.titulo"
+    />
   </article>
 </template>
 
@@ -25,7 +29,7 @@ defineProps({ proyecto: { type: Object, required: true } })
 
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: #768d3a;
+  border-color: #4d7fbf;
 }
 
 .project-copy {

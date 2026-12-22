@@ -2,14 +2,18 @@
 import { computed, ref } from 'vue'
 
 const props = defineProps({
-  carpeta: { type: String, required: true },
+  carpetaImagenes: { type: String, default: '' },
   imagenes: { type: Array, default: () => [] },
   titulo: { type: String, required: true }
 })
 
+const archivosImagenes = import.meta.glob('../assets/projects/**/*.{png,svg}', {
+  eager: true,
+  import: 'default'
+})
 const actual = ref(0)
 const total = computed(() => props.imagenes.length)
-const src = (archivo) => `${import.meta.env.BASE_URL}proyectos/${props.carpeta}/${archivo}`
+const src = (archivo) => archivosImagenes[`../assets/projects/${props.carpetaImagenes}/${archivo}`]
 const ir = (indice) => {
   if (!total.value) return
   actual.value = (indice + total.value) % total.value
@@ -135,7 +139,7 @@ const soltar = (evento) => {
 
 .carousel-arrow:hover {
   transform: translateY(-50%) scale(1.06);
-  background: #d4fa59;
+  background: #5b9cff;
 }
 
 .carousel-arrow-previous {
@@ -170,7 +174,7 @@ const soltar = (evento) => {
   place-items: center;
   border: 1px solid #596052;
   border-radius: 50%;
-  color: #d4fa59;
+  color: #5b9cff;
   font-size: 1.2rem;
 }
 
@@ -204,7 +208,7 @@ const soltar = (evento) => {
 }
 
 .carousel-dots button.active {
-  background: #d4fa59;
+  background: #5b9cff;
 }
 
 @media (prefers-reduced-motion: reduce) {

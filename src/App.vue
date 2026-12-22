@@ -1,6 +1,14 @@
 <script setup>
+import { ref } from 'vue'
 import ProjectSection from './components/ProjectSection.vue'
-import { perfil, grupos } from './data/Projects.js'
+import { perfil, grupos } from './data/projects.js'
+
+const mensaje = ref('')
+const enviarConsulta = () => {
+  const subject = encodeURIComponent('Consulta sobre proyectos')
+  const body = encodeURIComponent(mensaje.value.trim())
+  window.location.href = `mailto:${perfil.email}?subject=${subject}&body=${body}`
+}
 </script>
 
 <template>
@@ -52,7 +60,6 @@ import { perfil, grupos } from './data/Projects.js'
             <p class="group-index">CATEGORÍA</p>
             <h2 :id="`grupo-${index}`">{{ grupo.titulo }}</h2>
           </div>
-          <span class="group-count">{{ String(grupo.proyectos.length).padStart(2, '0') }} PROYECTOS</span>
         </div>
 
         <div class="project-grid">
@@ -66,9 +73,22 @@ import { perfil, grupos } from './data/Projects.js'
     </main>
 
     <footer class="footer">
-      <div>
+      <div class="footer-heading">
         <h2>¿Hablamos?</h2>
+        <p>Cuéntame un poco sobre tu proyecto.</p>
       </div>
+      <form class="contact-form" @submit.prevent="enviarConsulta">
+        <label for="contact-message">Tu mensaje</label>
+        <textarea
+          id="contact-message"
+          v-model="mensaje"
+          name="message"
+          rows="4"
+          placeholder="¿En qué consiste tu proyecto y cómo puedo ayudarte?"
+          required
+        ></textarea>
+        <button type="submit">Enviar por email <span aria-hidden="true">↗</span></button>
+      </form>
       <div class="footer-links">
         <a :href="`mailto:${perfil.email}`">Email <span aria-hidden="true">↗</span></a>
         <a :href="perfil.github" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
