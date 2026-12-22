@@ -6,7 +6,10 @@
 export const perfil = {
   nombre: 'Francisco Arrua',
   rol: 'Desarrollo web y sistemas a medida',
-  sobreMi: 'Desarrollo aplicaciones a medida de forma independiente y estoy abierto a incorporarme a equipos en roles afines a mis habilidades. Combino ejecución técnica con experiencia real tratando con clientes: relevamiento, negociación, atención y coordinación de reuniones. Busco aportar soluciones concretas y asumir responsabilidades operativas, no limitarme a un único título.',
+  disponibilidadBreve: 'Disponible para posiciones de tiempo completo, idealmente híbridas, en desarrollo, soporte o coordinación operativa.',
+  sobreMi: 'Desarrollador web con experiencia en soluciones a medida y trato directo con clientes. Combino relevamiento de necesidades, ejecución técnica y coordinación operativa para resolver problemas concretos y acompañar el trabajo de equipos.',
+  disponibilidad: 'Busco empleo formal de tiempo completo. Estoy abierto a posiciones híbridas y a distintos roles afines en desarrollo, soporte o coordinación operativa.',
+  idiomas: 'Inglés B2: buena comprensión lectora; la comprensión auditiva mejora tras unos minutos de exposición al idioma y la expresión oral continúa en desarrollo.',
   email: 'franci.arrua21@email.com',
   github: 'https://github.com/Francisco-Arrua',
   linkedin: 'https://www.linkedin.com/in/francisco-arrua-812162324/',
@@ -21,7 +24,13 @@ export const grupos = [
         carpeta: 'ecommerce-pagos',
         carpetaImagenes: 'ecommerce1y2',
         titulo: 'E-commerce con pasarela de pagos',
-        descripcion: 'Este sistema ecommerce permite a los clientes comprar a traves de Mercado Pago, y a los administradores gestionar productos, categorías y pedidos. El sistema fue desarrollado con React, Node.js y postgresql. *las imagenes son de la version corriendo en local y es la primera impresion que le muestro a mis clientes ',
+        resumen: 'Integra la compra en línea con Mercado Pago y un panel de administración.',
+        impacto: [
+          'Procesamiento de pagos con Mercado Pago.',
+          'Gestión de productos, categorías y pedidos.'
+        ],
+        nota: 'Demo en entorno local.',
+        stack: ['React', 'Node.js', 'PostgreSQL'],
         imagenes: [
           'Captura de pantalla 2026-12-22 184022.png',
           'Captura de pantalla 2026-12-22 184029.png',
@@ -35,7 +44,14 @@ export const grupos = [
         carpeta: 'gimnasio',
         carpetaImagenes: 'rafit',
         titulo: 'Sistema de gestión para gimnasios',
-        descripcion: 'Controla el ingreso por molinete y los pagos, y permite configurar planes con su costo y duración en días. *las imagenes contien datos reales que usamos para testear, por eso eliminamos nombres y dni.',
+        resumen: 'Centraliza el acceso y la gestión de planes y pagos del gimnasio.',
+        impacto: [
+          'Control de acceso mediante molinete.',
+          'Gestión de cuotas, planes y duración.',
+          'Seguimiento de pagos.'
+        ],
+        nota: 'Datos reales anonimizados por privacidad.',
+        etiquetas: ['Control de acceso', 'Gestión de cuotas'],
         imagenes: [
           'Captura de pantalla 2026-12-22 183403.png',
           'Captura de pantalla 2026-12-22 183407.png',
@@ -48,7 +64,13 @@ export const grupos = [
         carpeta: 'ecommerce-base',
         carpetaImagenes: 'ecommerce1y2',
         titulo: 'E-commerce, primera versión',
-        descripcion: 'Fue la base que usé para luego desarrollar con pasarela de pagos. Esta primera vesión que fue la primera meta de un ecommerce real, sirve para solo mostrar el catálogo de una tienda y hablar por wsp con los clientes.',
+        resumen: 'Catálogo web liviano para explorar productos y consultar por WhatsApp.',
+        impacto: [
+          'Presentación de productos de una tienda.',
+          'Contacto directo con clientes por WhatsApp.',
+          'Primera etapa del e-commerce con pagos.'
+        ],
+        etiquetas: ['Catálogo web', 'WhatsApp'],
         imagenes: [
           'Captura de pantalla 2026-12-22 183952.png',
           'Captura de pantalla 2026-12-22 183959.png',
@@ -65,13 +87,27 @@ export const grupos = [
         carpeta: 'empleados',
         carpetaImagenes: 'peopleforce',
         titulo: 'Gestión de nuevos empleados',
-        descripcion: 'Sistema para registrar los datos de los ingresos nuevos y exportarlos. De este proyecto nos comprometimos a no mostrar imagenes de dicho proyecto por confidencialidad pero el funcionamieto se basaba en estos pasos.',
+        resumen: 'Automatiza el alta de nuevas incorporaciones y ordena el seguimiento del proceso.',
+        impacto: [
+          'Recibe y valida los datos enviados por nuevos empleados.',
+          'Deriva excepciones para revisión y aprobación del supervisor.',
+          'Registra el alta en PeopleForce y notifica a Recursos Humanos.'
+        ],
+        stack: ['Google Apps Script', 'Google Sheets', 'Python', 'PeopleForce API'],
+        nota: 'El diagrama se mantiene como referencia por confidencialidad.',
         imagenes: ['flujo_alta_empleados_crombie_con_bifurcaciones.png']
       },
       {
         carpeta: 'juego-marketing',
         titulo: 'Juego para encuentros universitarios',
-        descripcion: 'Juego hecho para el área de marketing, usado en encuentros sociales de universidades.',
+        resumen: 'Dinámica interactiva para fomentar la participación en encuentros universitarios.',
+        impacto: [
+          'Pensado para romper el hielo y facilitar la interacción con estudiantes.',
+          'Utilizado en encuentros sociales universitarios del área de Marketing.',
+          'Mi rol: desarrollo del juego para acompañar las acciones del equipo.'
+        ],
+        etiquetas: ['Marketing', 'Eventos universitarios'],
+        placeholder: 'Juego interactivo desarrollado para el área de Marketing y utilizado en encuentros universitarios. Mi rol: desarrollo de la experiencia.',
         imagenes: []
       }
     ]

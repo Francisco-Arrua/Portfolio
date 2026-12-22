@@ -1,13 +1,17 @@
 <script setup>
 import { ref } from 'vue'
 import ProjectSection from './components/ProjectSection.vue'
-import { perfil, grupos } from './data/projects.js'
+import { perfil, grupos } from './data/Projects.js'
 
-const mensaje = ref('')
-const enviarConsulta = () => {
-  const subject = encodeURIComponent('Consulta sobre proyectos')
-  const body = encodeURIComponent(mensaje.value.trim())
-  window.location.href = `mailto:${perfil.email}?subject=${subject}&body=${body}`
+const estadoCopia = ref('')
+const copiarEmail = async () => {
+  try {
+    await navigator.clipboard.writeText(perfil.email)
+    estadoCopia.value = 'Correo copiado.'
+  } catch (error) {
+    console.error('No se pudo copiar el correo al portapapeles.', error)
+    estadoCopia.value = 'No se pudo copiar. Seleccioná el correo para copiarlo.'
+  }
 }
 </script>
 
@@ -15,10 +19,11 @@ const enviarConsulta = () => {
   <div class="site-shell">
     <header class="hero">
       <div class="topbar">
-        <span class="topbar-note">PORTFOLIO WEB</span>
+        <span class="topbar-note">PORTFOLIO PROFESIONAL</span>
         <nav aria-label="Navegación principal">
           <a href="#sobre-mi">Sobre mí</a>
           <a href="#proyectos">Proyectos</a>
+          <a href="#contacto">Contacto</a>
         </nav>
         <div class="topbar-socials" aria-label="Redes y contacto">
           <a :href="`mailto:${perfil.email}`">Gmail <span aria-hidden="true">↗</span></a>
@@ -37,6 +42,7 @@ const enviarConsulta = () => {
         <p class="eyebrow"><span class="status-dot"></span> Hola, soy</p>
         <h1>{{ perfil.nombre }}</h1>
         <p class="role">{{ perfil.rol }}</p>
+        <p class="availability-line">{{ perfil.disponibilidadBreve }}</p>
 
         <div id="sobre-mi" class="about">
           <p class="section-kicker">SOBRE MÍ</p>
@@ -72,27 +78,31 @@ const enviarConsulta = () => {
       </section>
     </main>
 
-    <footer class="footer">
-      <div class="footer-heading">
-        <h2>¿Hablamos?</h2>
-        <p>Cuéntame un poco sobre tu proyecto.</p>
+    <footer id="contacto" class="footer" aria-labelledby="contact-title">
+      <div class="footer-contact">
+        <p class="section-kicker">OPORTUNIDADES LABORALES</p>
+        <h2 id="contact-title">Contacto y propuestas laborales</h2>
+        <p class="contact-intro">Si querés evaluarme para un puesto o una entrevista, podés escribirme o contactarme por mis redes profesionales.</p>
+        <div class="email-row">
+          <a class="email-address" :href="`mailto:${perfil.email}`">{{ perfil.email }}</a>
+          <button class="copy-email" type="button" @click="copiarEmail">Copiar correo</button>
+        </div>
+        <p class="copy-status" role="status" aria-live="polite">{{ estadoCopia }}</p>
+        <div class="footer-links" aria-label="Perfiles profesionales">
+          <a :href="perfil.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a :href="perfil.github" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
       </div>
-      <form class="contact-form" @submit.prevent="enviarConsulta">
-        <label for="contact-message">Tu mensaje</label>
-        <textarea
-          id="contact-message"
-          v-model="mensaje"
-          name="message"
-          rows="4"
-          placeholder="¿En qué consiste tu proyecto y cómo puedo ayudarte?"
-          required
-        ></textarea>
-        <button type="submit">Enviar por email <span aria-hidden="true">↗</span></button>
-      </form>
-      <div class="footer-links">
-        <a :href="`mailto:${perfil.email}`">Email <span aria-hidden="true">↗</span></a>
-        <a :href="perfil.github" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a>
-        <a :href="perfil.linkedin" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+
+      <div class="availability-panel">
+        <div>
+          <h3>Disponibilidad</h3>
+          <p>{{ perfil.disponibilidad }}</p>
+        </div>
+        <div>
+          <h3>Idiomas</h3>
+          <p>{{ perfil.idiomas }}</p>
+        </div>
       </div>
       <p class="copyright">© {{ new Date().getFullYear() }} {{ perfil.nombre }}</p>
     </footer>

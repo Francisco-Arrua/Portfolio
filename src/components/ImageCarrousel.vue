@@ -4,6 +4,7 @@ import { computed, ref } from 'vue'
 const props = defineProps({
   carpetaImagenes: { type: String, default: '' },
   imagenes: { type: Array, default: () => [] },
+  placeholder: { type: String, default: 'Capturas próximamente.' },
   titulo: { type: String, required: true }
 })
 
@@ -76,7 +77,7 @@ const soltar = (evento) => {
 
     <div v-if="!total" class="empty-state">
       <span class="empty-icon" aria-hidden="true">+</span>
-      <span>Agrega capturas en la lista de imágenes del proyecto.</span>
+      <span>{{ placeholder }}</span>
     </div>
   </div>
 
@@ -100,6 +101,8 @@ const soltar = (evento) => {
 .carousel {
   position: relative;
   overflow: hidden;
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 16 / 10;
   border-radius: 3px;
   background: #202420;
@@ -109,15 +112,17 @@ const soltar = (evento) => {
 .carousel-track {
   display: flex;
   width: 100%;
+  min-width: 0;
   height: 100%;
   transition: transform .35s ease;
 }
 
 .carousel-track img {
   flex: 0 0 100%;
+  min-width: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  object-fit: cover;
 }
 
 .carousel-arrow {
@@ -160,11 +165,16 @@ const soltar = (evento) => {
   height: 100%;
   align-content: center;
   justify-items: center;
-  gap: .75rem;
+  gap: 1rem;
   padding: 1rem;
   color: #a4aba1;
   font-size: .75rem;
+  line-height: 1.6;
   text-align: center;
+}
+
+.empty-state span:last-child {
+  max-width: 42ch;
 }
 
 .empty-icon {
