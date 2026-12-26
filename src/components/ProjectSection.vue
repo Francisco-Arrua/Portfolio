@@ -2,7 +2,10 @@
 import { computed } from 'vue'
 import ImageCarousel from './ImageCarrousel.vue'
 
-const props = defineProps({ proyecto: { type: Object, required: true } })
+const props = defineProps({
+  proyecto: { type: Object, required: true },
+  idioma: { type: String, default: 'es' }
+})
 const etiquetas = computed(() => [
   ...(props.proyecto.stack || []),
   ...(props.proyecto.etiquetas || [])
@@ -20,7 +23,7 @@ const etiquetas = computed(() => [
         <li v-for="punto in proyecto.impacto" :key="punto">{{ punto }}</li>
       </ul>
       <p v-if="proyecto.nota" class="project-note">{{ proyecto.nota }}</p>
-      <ul v-if="etiquetas.length" class="project-tags" aria-label="Tecnologías y áreas">
+      <ul v-if="etiquetas.length" class="project-tags" :aria-label="idioma === 'en' ? 'Technologies and areas' : 'Tecnologías y áreas'">
         <li v-for="etiqueta in etiquetas" :key="etiqueta">{{ etiqueta }}</li>
       </ul>
     </div>
@@ -29,6 +32,7 @@ const etiquetas = computed(() => [
       :imagenes="proyecto.imagenes"
       :placeholder="proyecto.placeholder"
       :titulo="proyecto.titulo"
+      :idioma="idioma"
     />
   </article>
 </template>
@@ -37,11 +41,12 @@ const etiquetas = computed(() => [
 .project-card {
   min-width: 0;
   height: 100%;
-  padding: 18px;
-  border: 1px solid #30342f;
-  border-radius: 5px;
-  background: #181b18;
-  transition: border-color .2s ease, transform .2s ease;
+  padding: clamp(18px, 2.5vw, 24px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  box-shadow: var(--card-shadow);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -49,7 +54,8 @@ const etiquetas = computed(() => [
 
 .project-card:hover {
   transform: translateY(-3px);
-  border-color: #4d7fbf;
+  border-color: var(--accent);
+  box-shadow: var(--card-hover-shadow);
 }
 
 .project-copy {
@@ -72,7 +78,7 @@ h3 {
 .project-summary {
   max-width: 56ch;
   margin: 0;
-  color: #c1c7bd;
+  color: var(--muted);
   font-size: .88rem;
   line-height: 1.55;
 }
@@ -82,7 +88,7 @@ h3 {
   gap: 6px;
   margin: 0;
   padding: 0;
-  color: #a4aba1;
+  color: var(--muted);
   font-size: .8rem;
   line-height: 1.5;
   list-style: none;
@@ -96,15 +102,15 @@ h3 {
 .project-highlights li::before {
   position: absolute;
   left: 0;
-  color: #5b9cff;
+  color: var(--accent);
   content: '—';
 }
 
 .project-note {
   margin: 0;
   padding-left: 10px;
-  border-left: 2px solid #4d7fbf;
-  color: #9ba298;
+  border-left: 2px solid var(--accent);
+  color: var(--muted);
   font-size: .72rem;
   line-height: 1.5;
 }
@@ -120,9 +126,10 @@ h3 {
 
 .project-tags li {
   padding: 4px 8px;
-  border: 1px solid #303f55;
+  border: 1px solid var(--tag-border);
   border-radius: 999px;
-  color: #b8d5fb;
+  background: var(--tag-bg);
+  color: var(--tag-ink);
   font-family: var(--mono);
   font-size: .62rem;
   line-height: 1.4;

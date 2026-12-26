@@ -4,8 +4,9 @@ import { computed, ref } from 'vue'
 const props = defineProps({
   carpetaImagenes: { type: String, default: '' },
   imagenes: { type: Array, default: () => [] },
-  placeholder: { type: String, default: 'Capturas próximamente.' },
-  titulo: { type: String, required: true }
+  placeholder: { type: String, default: '' },
+  titulo: { type: String, required: true },
+  idioma: { type: String, default: 'es' }
 })
 
 const archivosImagenes = import.meta.glob('../assets/projects/**/*.{png,svg}', {
@@ -38,8 +39,8 @@ const soltar = (evento) => {
   <div
     class="carousel"
     role="region"
-    aria-roledescription="carrusel"
-    :aria-label="`Imágenes de ${titulo}`"
+    :aria-roledescription="idioma === 'en' ? 'carousel' : 'carrusel'"
+    :aria-label="idioma === 'en' ? `Images of ${titulo}` : `Imágenes de ${titulo}`"
     tabindex="0"
     @keydown.left.prevent="total > 1 && ir(actual - 1)"
     @keydown.right.prevent="total > 1 && ir(actual + 1)"
@@ -51,7 +52,7 @@ const soltar = (evento) => {
         v-for="(imagen, indice) in imagenes"
         :key="imagen"
         :src="src(imagen)"
-        :alt="`${titulo}, captura ${indice + 1}`"
+        :alt="idioma === 'en' ? `${titulo}, screenshot ${indice + 1}` : `${titulo}, captura ${indice + 1}`"
         loading="lazy"
       />
     </div>
@@ -60,7 +61,7 @@ const soltar = (evento) => {
       <button
         class="carousel-arrow carousel-arrow-previous"
         type="button"
-        :aria-label="`Imagen anterior de ${titulo}`"
+        :aria-label="idioma === 'en' ? `Previous image of ${titulo}` : `Imagen anterior de ${titulo}`"
         @click="ir(actual - 1)"
       >
         <span aria-hidden="true">←</span>
@@ -68,7 +69,7 @@ const soltar = (evento) => {
       <button
         class="carousel-arrow carousel-arrow-next"
         type="button"
-        :aria-label="`Imagen siguiente de ${titulo}`"
+        :aria-label="idioma === 'en' ? `Next image of ${titulo}` : `Imagen siguiente de ${titulo}`"
         @click="ir(actual + 1)"
       >
         <span aria-hidden="true">→</span>
@@ -77,18 +78,18 @@ const soltar = (evento) => {
 
     <div v-if="!total" class="empty-state">
       <span class="empty-icon" aria-hidden="true">+</span>
-      <span>{{ placeholder }}</span>
+      <span>{{ placeholder || (idioma === 'en' ? 'Screenshots coming soon.' : 'Capturas próximamente.') }}</span>
     </div>
   </div>
 
   <div v-if="total > 1" class="carousel-footer">
     <span class="carousel-count" aria-live="polite">{{ String(actual + 1).padStart(2, '0') }} / {{ String(total).padStart(2, '0') }}</span>
-    <div class="carousel-dots" :aria-label="`Seleccionar imagen de ${titulo}`">
+    <div class="carousel-dots" :aria-label="idioma === 'en' ? `Select image of ${titulo}` : `Seleccionar imagen de ${titulo}`">
       <button
         v-for="(imagen, indice) in imagenes"
         :key="imagen"
         type="button"
-        :aria-label="`Ver imagen ${indice + 1}`"
+        :aria-label="idioma === 'en' ? `View image ${indice + 1}` : `Ver imagen ${indice + 1}`"
         :aria-current="actual === indice ? 'true' : undefined"
         :class="{ active: actual === indice }"
         @click="ir(indice)"
@@ -104,8 +105,9 @@ const soltar = (evento) => {
   width: 100%;
   min-width: 0;
   aspect-ratio: 16 / 10;
-  border-radius: 3px;
-  background: #202420;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: var(--media-bg);
   touch-action: pan-y;
 }
 
@@ -122,7 +124,7 @@ const soltar = (evento) => {
   min-width: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .carousel-arrow {
@@ -133,10 +135,10 @@ const soltar = (evento) => {
   height: 38px;
   place-items: center;
   transform: translateY(-50%);
-  border: 1px solid rgb(237 240 233 / 14%);
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: rgb(24 27 24 / 94%);
-  color: #edf0e9;
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
   cursor: pointer;
   transition: background .2s ease, transform .2s ease;
@@ -144,7 +146,8 @@ const soltar = (evento) => {
 
 .carousel-arrow:hover {
   transform: translateY(-50%) scale(1.06);
-  background: #5b9cff;
+  background: var(--accent);
+  color: white;
 }
 
 .carousel-arrow-previous {
@@ -161,31 +164,51 @@ const soltar = (evento) => {
 }
 
 .empty-state {
+  position: relative;
   display: grid;
   height: 100%;
   align-content: center;
   justify-items: center;
-  gap: 1rem;
-  padding: 1rem;
-  color: #a4aba1;
-  font-size: .75rem;
+  gap: .9rem;
+  padding: clamp(18px, 5vw, 36px);
+  background:
+    radial-gradient(ellipse at 50% 0%, var(--placeholder-glow), transparent 68%),
+    var(--media-bg);
+  color: var(--muted);
+  font-size: .78rem;
   line-height: 1.6;
   text-align: center;
 }
 
+.empty-state::before {
+  position: absolute;
+  inset: 16% 18%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, var(--surface), transparent);
+  content: '';
+  pointer-events: none;
+}
+
+.empty-state > * {
+  position: relative;
+  z-index: 1;
+}
+
 .empty-state span:last-child {
-  max-width: 42ch;
+  max-width: 38ch;
 }
 
 .empty-icon {
   display: grid;
-  width: 34px;
-  height: 34px;
+  width: 42px;
+  height: 42px;
   place-items: center;
-  border: 1px solid #596052;
-  border-radius: 50%;
-  color: #5b9cff;
-  font-size: 1.2rem;
+  border: 1px solid var(--accent-soft-border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  font-size: 1.35rem;
 }
 
 .carousel-footer {
@@ -196,7 +219,7 @@ const soltar = (evento) => {
 }
 
 .carousel-count {
-  color: #9ba298;
+  color: var(--muted);
   font-family: var(--mono);
   font-size: .65rem;
   letter-spacing: .06em;
@@ -213,12 +236,12 @@ const soltar = (evento) => {
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: #596052;
+  background: var(--line-strong);
   cursor: pointer;
 }
 
 .carousel-dots button.active {
-  background: #5b9cff;
+  background: var(--accent);
 }
 
 @media (prefers-reduced-motion: reduce) {
